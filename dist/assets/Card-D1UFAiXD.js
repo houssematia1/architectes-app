@@ -1,0 +1,1 @@
+import{j as t}from"./index-CzafhNTB.js";const e={none:"",sm:"p-3",md:"p-4",lg:"p-5"};function d({padding:s="md",pressable:o=!1,className:r="",children:a,...n}){return t.jsx("div",{className:["bg-white rounded-3xl shadow-card",e[s],o&&"active:scale-[0.98] transition-transform duration-100 cursor-pointer",r].filter(Boolean).join(" "),...n,children:a})}export{d as C};

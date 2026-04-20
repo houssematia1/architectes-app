@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"   stop-color="#2D2D44"/>
+      <stop offset="100%" stop-color="#1A1A3A"/>
+    </linearGradient>
+    <!-- Building faces -->
+    <linearGradient id="faceTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="faceLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="faceRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#A78BFA" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0a1f6e" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <ellipse cx="256" cy="56" rx="210" ry="76" fill="white" opacity="0.06"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="430" rx="170" ry="18" fill="#0a1f6e" opacity="0.25"/>
+
+  <g filter="url(#shadow)">
+    <!-- ═══ MAIN TALL BUILDING (center) ═══ -->
+    <!-- Top face -->
+    <polygon points="256,72 370,136 256,200 142,136" fill="url(#faceTop)"/>
+    <!-- Left face -->
+    <polygon points="142,136 256,200 256,400 142,336" fill="url(#faceLeft)"/>
+    <!-- Right face -->
+    <polygon points="370,136 256,200 256,400 370,336" fill="url(#faceRight)"/>
+
+    <!-- Windows left face -->
+    <g fill="#1A1A3A" opacity="0.55">
+      <polygon points="158,180 192,200 192,224 158,204"/>
+      <polygon points="200,204 234,224 234,248 200,228"/>
+      <polygon points="158,236 192,256 192,280 158,260"/>
+      <polygon points="200,260 234,280 234,304 200,284"/>
+      <polygon points="158,292 192,312 192,336 158,316"/>
+    </g>
+
+    <!-- Windows right face -->
+    <g fill="#1A1A3A" opacity="0.35">
+      <polygon points="278,200 312,180 312,204 278,224"/>
+      <polygon points="320,196 354,176 354,200 320,220"/>
+      <polygon points="278,256 312,236 312,260 278,280"/>
+      <polygon points="320,252 354,232 354,256 320,276"/>
+      <polygon points="278,312 312,292 312,316 278,336"/>
+    </g>
+
+    <!-- ═══ SMALL BUILDING (left) ═══ -->
+    <!-- Top face -->
+    <polygon points="104,240 172,204 172,270 104,306" fill="url(#faceTop)" opacity="0.7"/>
+    <!-- Left face -->
+    <polygon points="104,306 104,390 60,366 60,282" fill="url(#faceLeft)" opacity="0.7"/>
+    <!-- Right face -->
+    <polygon points="172,270 172,354 104,390 104,306" fill="url(#faceRight)" opacity="0.7"/>
+
+    <!-- ═══ SMALL BUILDING (right) ═══ -->
+    <!-- Top face -->
+    <polygon points="340,204 408,240 408,270 340,234" fill="url(#faceTop)" opacity="0.7"/>
+    <!-- Left face -->
+    <polygon points="340,234 340,318 408,282 408,198" fill="url(#faceLeft)" opacity="0.55"/>
+    <!-- Right face  -->
+    <polygon points="408,240 452,264 452,348 408,324" fill="url(#faceRight)" opacity="0.7"/>
+  </g>
+</svg>

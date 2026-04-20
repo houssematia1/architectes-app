@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(vercel whoami:*)",
+      "Bash(vercel deploy:*)",
+      "Bash(vercel env:*)",
+      "Bash(vercel redeploy:*)",
+      "Bash(vercel --prod --yes)",
+      "Bash(vercel logs:*)",
+      "Bash(vercel inspect:*)",
+      "Bash(vercel --prod)",
+      "Bash(node -e \"const sharp = require\\('sharp'\\); console.log\\('sharp ok'\\)\")",
+      "Bash(node -e \"const {createCanvas} = require\\('canvas'\\); console.log\\('canvas ok'\\)\")",
+      "Bash(npx sharp-cli:*)",
+      "Bash(vercel --version)",
+      "Bash(xargs grep *)",
+      "Bash(supabase --version)",
+      "Bash(curl -s 'https://klrphppdxswthlxpzvlj.supabase.co/rest/v1/projects?select=name,client_name,share_slug&limit=10' -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtscnBocHBkeHN3dGhseHB6dmxqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NjAyMTc0MywiZXhwIjoyMDkxNTk3NzQzfQ.KlD78SJCPik2-wo2f2BXq0ihaKjDBzWoAT5nnzrIgU8' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtscnBocHBkeHN3dGhseHB6dmxqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NjAyMTc0MywiZXhwIjoyMDkxNTk3NzQzfQ.KlD78SJCPik2-wo2f2BXq0ihaKjDBzWoAT5nnzrIgU8')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"https://klrphppdxswthlxpzvlj.supabase.co/rest/v1/projects?select=name,client_name,share_slug&limit=10\" -H \"apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtscnBocHBkeHN3dGhseHB6dmxqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NjAyMTc0MywiZXhwIjoyMDkxNTk3NzQzfQ.KlD78SJCPik2-wo2f2BXq0ihaKjDBzWoAT5nnzrIgU8\" -H \"Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtscnBocHBkeHN3dGhseHB6dmxqIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NjAyMTc0MywiZXhwIjoyMDkxNTk3NzQzfQ.KlD78SJCPik2-wo2f2BXq0ihaKjDBzWoAT5nnzrIgU8\")",
+      "Bash(curl *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('name:', d.get\\('name'\\)\\); print\\('company:', d.get\\('companies'\\)\\)\")",
+      "Bash(npm install *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(uipro init *)",
+      "Bash(uipro *)",
+      "Bash(python skills/ui-ux-pro-max/scripts/search.py \"architecture construction management SaaS professional Tunisia\" --design-system -p \"Architectes App\" -f markdown)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"architecture construction management SaaS professional\" --design-system -p \"Architectes App\" -f markdown)",
+      "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"architecture construction SaaS landing hero\" --domain landing -n 3)"
+    ]
+  }
+}

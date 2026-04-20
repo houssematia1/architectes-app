@@ -1,0 +1,1 @@
+function r(n){if(!navigator.onLine)return!0;const e=(n instanceof Error?n.message:String(n)).toLowerCase();return e.includes("load failed")||e.includes("failed to fetch")||e.includes("networkerror")||e.includes("network request failed")||e.includes("fetch")&&e.includes("error")}export{r as i};
