@@ -82,17 +82,26 @@ export const phasesService = {
     }
 
     if (all.length > 0) {
-      // Background refresh to keep cache warm
+      // Background refresh — update Dexie cache and Zustand phases
       supabase.from('transactions')
         .select('type, amount, id, phase_id, project_id, company_id, category, description, date, photo_url, local_id, synced, created_at')
         .eq('project_id', projectId)
         .then(
-          ({ data, error }) => {
+          async ({ data, error }) => {
             if (!error && data) {
-              import('@/lib/db').then(
-                ({ cacheTransactions }) => cacheTransactions(data as import('@/types').Transaction[]).catch(() => {}),
-                () => {}
-              )
+              const { cacheTransactions } = await import('@/lib/db')
+              await cacheTransactions(data as import('@/types').Transaction[]).catch(() => {})
+              const { useAppStore } = await import('@/store/useStore')
+              const state = useAppStore.getState()
+              if (state.phases.some(p => p.project_id === projectId)) {
+                const freshMap = buildMap(data as { phase_id: string; type: string; amount: number }[])
+                state.setPhases(state.phases.map(phase => {
+                  const f = freshMap.get(phase.id)
+                  return f
+                    ? { ...phase, total_income: f.total_income, total_expense: f.total_expense, balance: f.balance, transaction_count: f.transaction_count }
+                    : phase
+                }))
+              }
             }
           },
           () => {}

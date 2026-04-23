@@ -36,10 +36,8 @@ export default function PhaseDetail() {
   const { showToast, transactions, setTransactions, removeTransaction, phases: cachedPhases } = useAppStore()
   useRequireAuth()
 
-  const hasCache = transactions.length > 0 && transactions[0]?.phase_id === phaseId
-  const [loading,      setLoading]      = useState(!hasCache)
-  const cachedPhase = cachedPhases.find(p => p.id === phaseId) ?? null
-  const [phase,        setPhase]        = useState<Phase | null>(cachedPhase)
+  const [loading,      setLoading]      = useState(() => !transactions.some(t => t.phase_id === phaseId))
+  const [phase,        setPhase]        = useState<Phase | null>(() => cachedPhases.find(p => p.id === phaseId) ?? null)
   const [deleteTarget, setDeleteTarget] = useState<Transaction | null>(null)
   const [deleting,     setDeleting]     = useState(false)
   const [lightbox,     setLightbox]     = useState<string | null>(null)
@@ -47,6 +45,9 @@ export default function PhaseDetail() {
 
   useEffect(() => {
     if (!phaseId || !projectId) return
+    // Reset state when phaseId changes (React Router reuses the component instance)
+    setPhase(cachedPhases.find(p => p.id === phaseId) ?? null)
+    if (!transactions.some(t => t.phase_id === phaseId)) setLoading(true)
     loadData()
   }, [phaseId, projectId])
 
@@ -96,11 +97,12 @@ export default function PhaseDetail() {
     }
   }
 
-  const income  = transactions.filter(t => t.type === 'income') .reduce((s, t) => s + Number(t.amount), 0)
-  const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0)
+  const phaseTxs   = transactions.filter(t => t.phase_id === phaseId)
+  const income     = phaseTxs.filter(t => t.type === 'income') .reduce((s, t) => s + Number(t.amount), 0)
+  const expense    = phaseTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0)
 
-  const incomeList  = transactions.filter(t => t.type === 'income')
-  const expenseList = transactions.filter(t => t.type === 'expense')
+  const incomeList  = phaseTxs.filter(t => t.type === 'income')
+  const expenseList = phaseTxs.filter(t => t.type === 'expense')
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -163,7 +165,7 @@ export default function PhaseDetail() {
             )}
 
             {/* Empty */}
-            {transactions.length === 0 && (
+            {phaseTxs.length === 0 && (
               <div className="flex flex-col items-center justify-center py-12 gap-3">
                 <p className="text-slate-500 font-body text-sm">Aucune transaction pour cette phase.</p>
                 <button
